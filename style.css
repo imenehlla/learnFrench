@@ -1,20 +1,24 @@
 /* Layout: a pocket exercise book — one narrow column, lessons as tabbed chapters, each phrase a ruled line with its sound. */
 :root{
-  --bg:#f3f5fb; --paper:#ffffff; --ink:#18213d; --muted:#5b6585; --line:#dde2ef;
-  --bleu:#2847c7; --bleu-soft:#e6ebfc; --sun:#f6b62e; --sun-soft:#fff3d6;
-  --ok:#1f8a5b; --ok-soft:#e2f5ec; --bad:#c23b3b; --bad-soft:#fbe7e7;
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
-  --body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
-  --r:14px;
+  --bg:#fff0f7; --paper:#ffffff; --ink:#4a0d33; --muted:#a3507f; --line:#ffd1e8;
+  --bleu:#e0218a; --bleu-soft:#ffe0f0; --sun:#ffb3dc; --sun-soft:#fff0f8;
+  --ok:#1f9e6e; --ok-soft:#e0f7ee; --bad:#d6336c; --bad-soft:#ffe3ec;
+  --gold:#d9a521; --hot:#ff4fae;
+  --display:"Playfair Display",Georgia,serif;
+  --script:"Pacifico","Brush Script MT",cursive;
+  --body:"Quicksand",ui-rounded,system-ui,sans-serif;
+  --r:24px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1426; --paper:#171d35; --ink:#e8ecfa; --muted:#9aa3c4; --line:#2a3255;
-  --bleu:#8ea4ff; --bleu-soft:#232d58; --sun:#f6c04d; --sun-soft:#3a3218;
-  --ok:#5fd19c; --ok-soft:#173a2b; --bad:#ff8a8a; --bad-soft:#3d1d22; color-scheme:dark}}
+  --bg:#24091c; --paper:#3a1030; --ink:#ffe6f4; --muted:#e59cc6; --line:#5c1f4b;
+  --bleu:#ff5cb5; --bleu-soft:#561845; --sun:#ff8fcb; --sun-soft:#4a1640;
+  --ok:#5fe0a8; --ok-soft:#173a2b; --bad:#ff8aa8; --bad-soft:#4d1a2c;
+  --gold:#f5cc5a; --hot:#ff7cc4; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1426; --paper:#171d35; --ink:#e8ecfa; --muted:#9aa3c4; --line:#2a3255;
-  --bleu:#8ea4ff; --bleu-soft:#232d58; --sun:#f6c04d; --sun-soft:#3a3218;
-  --ok:#5fd19c; --ok-soft:#173a2b; --bad:#ff8a8a; --bad-soft:#3d1d22; color-scheme:dark}
+  --bg:#24091c; --paper:#3a1030; --ink:#ffe6f4; --muted:#e59cc6; --line:#5c1f4b;
+  --bleu:#ff5cb5; --bleu-soft:#561845; --sun:#ff8fcb; --sun-soft:#4a1640;
+  --ok:#5fe0a8; --ok-soft:#173a2b; --bad:#ff8aa8; --bad-soft:#4d1a2c;
+  --gold:#f5cc5a; --hot:#ff7cc4; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
 .wrap{max-width:680px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -53,8 +57,6 @@ button{cursor:pointer}
 .lhead .intro{margin:10px 0 0;max-width:56ch}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:var(--bleu);color:#fff;text-decoration:none}
-:root[data-theme="dark"] .btn{color:#0f1426}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0f1426}}
 .btn.ghost{background:transparent;color:var(--bleu);box-shadow:inset 0 0 0 1.5px var(--bleu)}
 .btn.sun{background:var(--sun);color:#1b1a12}
 .btn:disabled{opacity:.5;cursor:default}
@@ -114,3 +116,55 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .audioinfo{font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ============ Thème diva ============ */
+body{
+  font-weight:500;
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--hot) 22%,transparent) 0, transparent 35%),
+    radial-gradient(circle at 92% 30%, color-mix(in srgb,var(--sun) 35%,transparent) 0, transparent 30%),
+    radial-gradient(circle at 20% 85%, color-mix(in srgb,var(--hot) 15%,transparent) 0, transparent 35%),
+    var(--bg);
+  background-attachment:fixed;
+}
+/* paillettes */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    radial-gradient(circle, var(--gold) 1px, transparent 1.6px),
+    radial-gradient(circle, var(--hot) 1px, transparent 1.6px);
+  background-size:90px 90px,130px 130px;background-position:0 0,45px 60px}
+.wrap{position:relative;z-index:1}
+.brand b{font-family:var(--script);font-weight:400;font-size:1.5rem;color:var(--bleu);letter-spacing:0}
+.flag{border-radius:50%;width:22px;height:22px}
+.hero{text-align:center}
+.hero h1{font-style:italic;font-weight:800}
+.hero h1 span{display:block;font-family:var(--script);font-style:normal;font-weight:400;
+  background:linear-gradient(90deg,var(--hot),var(--gold),var(--hot));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding:0 .1em}
+.hero p{margin-inline:auto}
+@keyframes shine{to{background-position:200% center}}
+.search input{border-radius:999px;border:2px solid var(--line);box-shadow:0 6px 20px -10px var(--hot)}
+.lcard,.items,.quiz{border:2px solid var(--line);box-shadow:0 12px 30px -18px var(--hot)}
+.lcard:hover{border-color:var(--hot);transform:translateY(-2px);transition:transform .2s}
+.lnum{border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--bleu));color:#fff;font-style:italic}
+.lhead h1{font-style:italic}
+.eyebrow{color:var(--bleu)}
+.fr{font-weight:800}
+.say{color:var(--hot)}
+.btn{background:linear-gradient(135deg,var(--hot),var(--bleu));color:#fff;box-shadow:0 8px 20px -8px var(--hot)}
+.btn.ghost{background:transparent;color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}
+.play{background:linear-gradient(135deg,var(--bleu-soft),var(--sun-soft));color:var(--bleu);box-shadow:inset 0 0 0 2px var(--line)}
+.play.on{background:linear-gradient(135deg,var(--hot),var(--bleu));color:#fff}
+.play.robot{background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
+.star{color:var(--line);font-size:1.5rem}
+.star[aria-pressed="true"]{color:var(--hot);animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.4)}}
+.note{border-radius:14px;border:1px dashed var(--sun)}
+.meter i,.qbar i{background:linear-gradient(90deg,var(--hot),var(--gold))}
+.opt{border-radius:999px;background:var(--paper)}
+.opt.good{border-color:var(--ok)}
+.score b{font-style:italic;color:var(--bleu)}
+.chip{border:2px solid var(--line);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--bleu-soft);border-color:var(--hot);color:var(--bleu)}
+.dot{background:var(--hot)}
+@media (prefers-reduced-motion: reduce){.hero h1 span{animation:none}}

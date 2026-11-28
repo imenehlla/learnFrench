@@ -110,13 +110,13 @@ function renderHome(){
   const s=el('div',{class:'search',html:ICON_SEARCH});s.append(inp);
   app.replaceChildren(
     el('section',{class:'hero'},
-      el('h1',{},'Bonjour ! ',el('span',{},'On apprend.')),
+      el('h1',{},'Bonjour !'),
       el('p',{},'Your French notebook from our video calls. Pick a lesson, press play, repeat out loud, then take the quiz. '+total+' phrases so far.')),
     s, results,
     el('div',{class:'legend'},
       el('span',{},el('i',{class:'dot'}),"Teacher's voice"),
       el('span',{},el('i',{class:'dot r'}),'Computer voice (until a recording is added)'),
-      el('span',{},'★ = I know it')),
+      el('span',{},'♥ = I know it')),
   );
   drawResults();
 }
@@ -144,7 +144,7 @@ function renderLesson(id){
 }
 function itemRow(it,lesson){
   const stars=getStars();
-  const star=el('button',{class:'star','aria-pressed':String(!!stars[it.id]),'aria-label':'I know this phrase',title:'I know it'},'★');
+  const star=el('button',{class:'star','aria-pressed':String(!!stars[it.id]),'aria-label':'I know this phrase',title:'I know it'},'♥');
   star.addEventListener('click',()=>{const v=star.getAttribute('aria-pressed')!=='true';star.setAttribute('aria-pressed',String(v));setStar(it.id,v)});
   return el('li',{class:'item'},playBtn(it),
     el('div',{class:'txt'},
