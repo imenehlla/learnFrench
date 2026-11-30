@@ -32,9 +32,17 @@ let frVoice=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();frVoice=vs.find(v=>/^fr(-|_)FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}catch{}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch{}
 const hasTTS=()=>'speechSynthesis' in window;
+const offlineAudio={}; // path -> blob: URL, downloaded once so recordings play without a connection
+async function preloadAudio(){
+  const paths=[...new Set(data.lessons.flatMap(l=>l.items.map(it=>it.audio)).filter(Boolean))];
+  for(const p of paths){
+    if(offlineAudio[p])continue;
+    try{const r=await fetch(p);if(r.ok)offlineAudio[p]=URL.createObjectURL(await r.blob())}catch{}
+  }
+}
 function audioSrc(item){
   if(!item.audio)return null;
-  return item.audio;
+  return offlineAudio[item.audio]||item.audio;
 }
 function stopAll(){
   if(current){current.audio?.pause();current.btn.classList.remove('on');current.btn.innerHTML=ICON_PLAY;current=null}
@@ -47,12 +55,12 @@ function play(item,btn,slow){
   const done=()=>{if(current&&current.btn===btn){btn.classList.remove('on');btn.innerHTML=ICON_PLAY;current=null}};
   const src=audioSrc(item);
   if(src){
-    const a=new Audio(src);a.playbackRate=slow?0.75:1;current={btn,audio:a};
+    const a=new Audio(src);a.playbackRate=slow?0.45:1;a.preservesPitch=true;current={btn,audio:a};
     a.onended=done;a.onerror=()=>{done();toast('Cet audio ne se lit pas sur cet appareil.')};
     a.play().catch(done);
   }else if(hasTTS()){
     const u=new SpeechSynthesisUtterance(item.fr.replace(/\s*\/\s*/g,', '));
-    u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=slow?0.6:0.85;
+    u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=slow?0.3:0.85;
     u.onend=done;u.onerror=done;current={btn,audio:null};
     speechSynthesis.speak(u);
   }else done();
@@ -111,12 +119,9 @@ function renderHome(){
   app.replaceChildren(
     el('section',{class:'hero'},
       el('h1',{},'Bonjour !'),
-      el('p',{},'Your French notebook from our video calls. Pick a lesson, press play, repeat out loud, then take the quiz. '+total+' phrases so far.')),
-    s, results,
-    el('div',{class:'legend'},
-      el('span',{},el('i',{class:'dot'}),"Teacher's voice"),
-      el('span',{},el('i',{class:'dot r'}),'Computer voice (until a recording is added)'),
-      el('span',{},'♥ = I know it')),
+      el('p',{},'This little notebook was made just for you, with love, by your favourite French teacher: everything we learn together, in one place.'),
+      el('p',{class:'howto'},'Pick a lesson, press play, repeat out loud, then take the quiz. '+total+' phrases so far.')),
+    s, results
   );
   drawResults();
 }
@@ -202,3 +207,9 @@ function renderQuiz(id){
 /* ---------- démarrage ---------- */
 data = window.LESSONS || {lessons: []};
 route();
+preloadAudio();
+
+/* Appli installable : garde le site et les vocaux sur le téléphone pour l'utiliser sans connexion */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}

@@ -142,6 +142,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
   background:linear-gradient(90deg,var(--hot),var(--gold),var(--hot));background-size:200% auto;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding:0 .1em}
 .hero p{margin-inline:auto}
+.hero p:first-of-type{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--ink);line-height:1.45}
+.hero .howto{font-size:.92rem}
 @keyframes shine{to{background-position:200% center}}
 .search input{border-radius:999px;border:2px solid var(--line);box-shadow:0 6px 20px -10px var(--hot)}
 .lcard,.items,.quiz{border:2px solid var(--line);box-shadow:0 12px 30px -18px var(--hot)}

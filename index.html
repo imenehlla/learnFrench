@@ -2,8 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Petit Cahier de Français</title>
+<meta name="description" content="Your little French notebook">
+<meta name="theme-color" content="#ff4fae">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="French">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Pacifico&family=Quicksand:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -12,12 +20,11 @@
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><b>Petit Cahier</b></a>
+    <a class="brand" href="#" aria-label="Home"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span></a>
   </header>
   <main id="app"><p class="empty">Chargement… / Loading…</p></main>
 </div>
 <div class="toast" id="toast" hidden></div>
-
 
 <!-- 1) tes leçons  2) le code du site -->
 <script src="lessons.js"></script>
